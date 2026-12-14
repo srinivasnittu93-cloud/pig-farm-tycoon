@@ -118,6 +118,13 @@ scene.add(group);pigs.push({group,x,z,phase:Math.random()*6});
 createPig(-2,7);createPig(2,8);
 
 let coins=100,level=1;
+  // Automatic pig coin production
+setInterval(()=>{
+  let earned = pigs.length * level;
+  coins += earned;
+  update();
+  message("🪙 Your pigs earned "+earned+" coins!");
+},5000);
 function update(){
 document.querySelector('#coins').textContent=coins;
 document.querySelector('#count').textContent=pigs.length;
