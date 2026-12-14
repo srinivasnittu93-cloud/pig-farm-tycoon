@@ -1,12 +1,84 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PIG FARM TYCOON 3D</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIG FARM TYCOON 3D</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#172b22;color:white;font-family:Arial;text-align:center}
+header{padding:15px;background:#263e30}
+h2{margin:5px;color:#ffe18b}
+.stats{display:flex;justify-content:space-around;padding:12px;background:#34543b}
+.stat{font-weight:bold}
+#farm{position:relative;margin:15px auto;width:92%;height:390px;max-width:600px;border:5px solid #81512d;border-radius:20px;overflow:hidden;background:linear-gradient(#91d7ed 0 35%,#78bd58 35% 100%)}
+.sun{position:absolute;right:25px;top:20px;font-size:40px}
+.barn{position:absolute;top:95px;left:50%;transform:translateX(-50%);font-size:90px}
+.fence{position:absolute;bottom:15px;left:10px;right:10px;height:110px;border:8px dashed #e8d09a;border-radius:12px}
+.pigs{position:absolute;bottom:45px;left:0;right:0;display:flex;justify-content:space-around;flex-wrap:wrap;font-size:43px}
+.pig{animation:walk 2s infinite alternate}
+@keyframes walk{from{transform:translateX(-5px)}to{transform:translateX(8px)}}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;max-width:600px;margin:auto}
+button{padding:15px;border:0;border-radius:12px;background:#f2b94b;color:#30200d;font-size:16px;font-weight:bold}
+button:active{transform:scale(.96)}
+#message{color:#ffe18b;min-height:25px}
+footer{padding:12px;color:#c9d9cb}
+</style>
 </head>
 <body>
-  <h1>🐷 PIG FARM TYCOON 3D</h1>
-  <p>Your farm adventure starts here!</p>
+<header>
+<h2>🐷 PIG FARM TYCOON 3D</h2>
+<p>Build your dream pig farm!</p>
+</header>
+<div class="stats">
+<div class="stat">🪙 Coins: <span id="coins">100</span></div>
+<div class="stat">🐷 Pigs: <span id="count">1</span></div>
+<div class="stat">⭐ Level: <span id="level">1</span></div>
+</div>
+<div id="farm">
+<div class="sun">☀️</div>
+<div class="barn">🏠</div>
+<div class="fence"></div>
+<div class="pigs" id="pigs"><span class="pig">🐷</span></div>
+</div>
+<div id="message">Welcome to your farm!</div>
+<div class="buttons">
+<button onclick="feed()">🌽 Feed Pig (10)</button>
+<button onclick="buyPig()">🐷 Buy Pig (50)</button>
+<button onclick="upgrade()">⬆️ Upgrade (100)</button>
+<button onclick="collect()">🪙 Collect Coins</button>
+</div>
+<footer>🌱 Grow your farm and become a tycoon!</footer>
+<script>
+let coins=100,pigs=1,level=1,production=1;
+function update(){
+document.getElementById("coins").textContent=coins;
+document.getElementById("count").textContent=pigs;
+document.getElementById("level").textContent=level;
+}
+function say(t){document.getElementById("message").textContent=t}
+function feed(){
+if(coins<10)return say("Not enough coins!");
+coins-=10;update();say("🌽 Your pigs are eating!");
+}
+function buyPig(){
+if(coins<50)return say("Need 50 coins to buy a pig!");
+if(pigs>=20)return say("Farm full! Upgrade your farm.");
+coins-=50;pigs++;
+document.getElementById("pigs").innerHTML+= '<span class="pig">🐷</span>';
+update();say("New pig added to your farm!");
+}
+function upgrade(){
+if(coins<100)return say("Need 100 coins to upgrade!");
+coins-=100;level++;production++;
+update();say("Farm upgraded to level "+level+"!");
+}
+function collect(){
+let earned=pigs*production*5;
+coins+=earned;update();say("You collected "+earned+" coins!");
+}
+update();
+</script>
 </body>
 </html>
