@@ -142,6 +142,24 @@ window.feed=()=>{
   update();
   message('🌽 Pigs ate food! Growth increased!');
 };
+  window.sell=()=>{
+  if(pigs.length<=1)
+    return message('At least 1 pig must stay!');
+
+  let adult=pigs.findIndex(p=>p.age>=0.8);
+
+  if(adult===-1)
+    return message('No adult pig yet!');
+
+  scene.remove(pigs[adult].group);
+  pigs.splice(adult,1);
+
+  let earned=100;
+  coins+=earned;
+
+  update();
+  message('🐷 Adult pig sold! +100 coins');
+};
 window.buy=()=>{
 if(coins<50)return message('Need 50 coins to buy a pig!');
 if(pigs.length>=20)return message('Upgrade your farm first!');
