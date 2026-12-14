@@ -210,6 +210,28 @@ if(coins<100)return message('Need 100 coins for upgrade!');
 coins-=100;level++;update();
 message('⭐ Farm upgraded! Level '+level);
 };
+  window.breed=()=>{
+  let adults=pigs.filter(p=>p.age>=0.8);
+
+  if(adults.length<2)
+    return message('Need 2 adult pigs for breeding!');
+
+  if(coins<50)
+    return message('Need 50 coins for breeding!');
+
+  if(pigs.length>=20)
+    return message('Farm capacity full!');
+
+  coins-=50;
+
+  createPig(
+    (adults[0].x+adults[1].x)/2,
+    (adults[0].z+adults[1].z)/2
+  );
+
+  update();
+  message('❤️ New baby pig born!');
+};
 
 // Camera drag
 let down=false,lastX=0;
