@@ -131,6 +131,11 @@ setInterval(()=>{
   update();
   message("🪙 Your pigs earned "+earned+" coins!");
 },5000);
+  setInterval(()=>{
+  pigs.forEach(p=>{
+    p.age = Math.min(1,p.age+0.01);
+  });
+},5000);
 function update(){
 document.querySelector('#coins').textContent=coins;
 document.querySelector('#count').textContent=pigs.length;
@@ -226,10 +231,9 @@ function animate(){
 requestAnimationFrame(animate);
 let t=clock.getElapsedTime();
 pigs.forEach(p=>{
-  p.age += 0.001;
 
-  let growth = Math.min(1 + p.age, 1.3);
-  p.group.scale.set(growth,growth,growth);
+  let growth = 1 + Math.min(p.age,1)*0.3;
+p.group.scale.set(growth,growth,growth);
 
   p.group.position.x=p.x+Math.sin(t*.8+p.phase)*.35;
   p.group.position.z=p.z+Math.cos(t*.65+p.phase)*.25;
