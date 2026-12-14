@@ -131,8 +131,16 @@ document.querySelector('#count').textContent=pigs.length;
 }
 function message(t){document.querySelector('#msg').textContent=t}
 window.feed=()=>{
-if(coins<10)return message('Need 10 coins for feed!');
-coins-=10;update();message('🌽 Pigs are enjoying their food!');
+  if(coins<10)return message('Need 10 coins for feed!');
+
+  coins-=10;
+
+  pigs.forEach(p=>{
+    p.age += 0.15;
+  });
+
+  update();
+  message('🌽 Pigs ate food! Growth increased!');
 };
 window.buy=()=>{
 if(coins<50)return message('Need 50 coins to buy a pig!');
