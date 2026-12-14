@@ -118,9 +118,34 @@ tail.position.set(0,.8,.95);group.add(tail);
 group.position.set(x,0,z);
 scene.add(group);pigs.push({group,x,z,phase:Math.random()*6,age:0});
 }
-createPig(-2,7);createPig(2,8);
+const savedGame=JSON.parse(localStorage.getItem('pigFarmSave')||'null');
+
+if(savedGame){
+  coins=savedGame.coins;
+  level=savedGame.level;
+
+  savedGame.pigs.forEach(p=>{
+    createPig(p.x,p.z);
+    pigs[pigs.length-1].age=p.age;
+  });
+
+}else{
+  createPig(-2,7);
+  createPig(2,8);
+}
 
 let coins=100,level=1;
+  function saveGame(){
+  localStorage.setItem('pigFarmSave',JSON.stringify({
+    coins,
+    level,
+    pigs:pigs.map(p=>({
+      x:p.x,
+      z:p.z,
+      age:p.age
+    }))
+  }));
+  }
   let pigPrices={
   baby:50,
   adult:100
@@ -141,6 +166,11 @@ function update(){
 document.querySelector('#coins').textContent=coins;
 document.querySelector('#count').textContent=pigs.length;
 }
+  function update(){
+  document.querySelector('#coins').textContent=coins;
+  document.querySelector('#count').textContent=pigs.length;
+  saveGame();
+  }
 function message(t){document.querySelector('#msg').textContent=t}
 window.feed=()=>{
   if(coins<10)return message('Need 10 coins for feed!');
