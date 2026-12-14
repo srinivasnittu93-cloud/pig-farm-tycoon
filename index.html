@@ -173,6 +173,32 @@ coins-=50;
 createPig((Math.random()-.5)*7,7+Math.random()*3);
 update();message('🐷 New pig joined your farm!');
 };
+  window.buyBaby=()=>{
+  if(coins<pigPrices.baby)
+    return message('Need 50 coins!');
+
+  if(pigs.length>=20)
+    return message('Farm capacity full!');
+
+  coins-=pigPrices.baby;
+  createPig((Math.random()-.5)*7,7+Math.random()*3);
+  update();
+  message('🐣 Baby pig purchased!');
+};
+
+window.buyAdult=()=>{
+  if(coins<pigPrices.adult)
+    return message('Need 100 coins!');
+
+  if(pigs.length>=20)
+    return message('Farm capacity full!');
+
+  coins-=pigPrices.adult;
+  createPig((Math.random()-.5)*7,7+Math.random()*3);
+  pigs[pigs.length-1].age=1;
+  update();
+  message('🐖 Adult pig purchased!');
+};
 window.upgrade=()=>{
 if(coins<100)return message('Need 100 coins for upgrade!');
 coins-=100;level++;update();
