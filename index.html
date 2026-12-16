@@ -369,13 +369,10 @@ function animate(){
 requestAnimationFrame(animate);
 let t=clock.getElapsedTime();
 pigs.forEach(p=>{
-    let targetX = p.x;
-  let targetZ = p.z;
+  let visitBarn = Math.sin(t * 0.25 + p.phase) > 0.7;
 
-  if(Math.sin(t * 0.25 + p.phase) > 0.7){
-    targetX = -12;
-    targetZ = -10;
-  }
+let targetX = visitBarn ? -12 : p.x;
+let targetZ = visitBarn ? -7.3 : p.z;
 
   let growth = 1 + Math.min(p.age,1)*0.3;
 p.group.scale.set(growth,growth,growth);
