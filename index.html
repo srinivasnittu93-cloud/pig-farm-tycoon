@@ -261,6 +261,7 @@ message('⭐ Farm upgraded! Level '+level);
 };
 
   let farmExpanded = localStorage.getItem('farmExpanded') === 'true';
+  let farmLevel = Number(localStorage.getItem('farmLevel') || 1);
 
 function drawExpandedFarm(){
   block(20,.5,30,25,-.3,0,0x69ad4d);
@@ -276,24 +277,28 @@ function drawExpandedFarm(){
 if(farmExpanded){
   drawExpandedFarm();
 }
-
 window.expandFarm=()=>{
-  if(farmExpanded)
-    return message('Farm already expanded!');
+  if(farmLevel>=2)
+    return message('Maximum farm level reached!');
 
-  if(coins<500)
-    return message('Need 500 coins!');
+  let cost=farmLevel===1?500:1000;
 
-  coins-=500;
+  if(coins<cost)
+    return message('Need '+cost+' coins!');
+
+  coins-=cost;
+  farmLevel++;
+
+  localStorage.setItem('farmLevel',farmLevel);
   farmExpanded=true;
-
   localStorage.setItem('farmExpanded','true');
 
   drawExpandedFarm();
-  update();
 
-  message('🌳 Farm Expanded Successfully!');
+  update();
+  message('🌳 Farm Level '+farmLevel+' Unlocked!');
 };
+
 // Camera drag
 let down=false,lastX=0;
 canvas.addEventListener('pointerdown',e=>{down=true;lastX=e.clientX});
