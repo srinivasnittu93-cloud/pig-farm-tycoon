@@ -396,6 +396,14 @@ p.group.scale.set(growth,growth,growth);
   p.group.position.x += (targetX-p.group.position.x)*0.01;
 p.group.position.z += (targetZ-p.group.position.z)*0.01;
   p.group.rotation.y=Math.sin(t*.7+p.phase)*.2;
+  // Pig sleeping animation
+p.sleeping = Math.sin(t*0.15+p.phase) > 0.8;
+
+if(p.sleeping && !p.feedAnim){
+  p.group.rotation.z = 0.15;
+}else{
+  p.group.rotation.z = 0;
+}
   // Tail wagging animation
 p.tail.rotation.y=Math.sin(t*10+p.phase)*0.6;
   // Feeding animation
