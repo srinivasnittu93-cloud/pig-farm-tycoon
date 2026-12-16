@@ -259,6 +259,40 @@ message('⭐ Farm upgraded! Level '+level);
   message('❤️ New baby pig born!');
 };
 
+  let farmExpanded = localStorage.getItem('farmExpanded') === 'true';
+
+function drawExpandedFarm(){
+  block(20,.5,30,25,-.3,0,0x69ad4d);
+
+  for(let z=-15;z<=15;z+=5){
+    block(.16,1,.16,35,.5,z,0xe9d4a1);
+  }
+
+  block(20,.15,.15,25,1,-15,0xe9d4a1);
+  block(20,.15,.15,25,1,15,0xe9d4a1);
+}
+
+if(farmExpanded){
+  drawExpandedFarm();
+}
+
+window.expandFarm=()=>{
+  if(farmExpanded)
+    return message('Farm already expanded!');
+
+  if(coins<500)
+    return message('Need 500 coins!');
+
+  coins-=500;
+  farmExpanded=true;
+
+  localStorage.setItem('farmExpanded','true');
+
+  drawExpandedFarm();
+  update();
+
+  message('🌳 Farm Expanded Successfully!');
+};
 // Camera drag
 let down=false,lastX=0;
 canvas.addEventListener('pointerdown',e=>{down=true;lastX=e.clientX});
