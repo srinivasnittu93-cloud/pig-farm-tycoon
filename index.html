@@ -118,9 +118,11 @@ tail.position.set(0,.8,.95);group.add(tail);
 group.position.set(x,0,z);
 scene.add(group);pigs.push({group,x,z,phase:Math.random()*6,age:0});
 }
-const savedGame=JSON.parse(localStorage.getItem('pigFarmSave')||'null');
 
-if(savedGame){
+let coins=100,level=1;
+  const savedGame=JSON.parse(localStorage.getItem('pigFarmSave')||'null');
+
+if(savedGame && Array.isArray(savedGame.pigs)){
   coins=savedGame.coins;
   level=savedGame.level;
 
@@ -128,13 +130,10 @@ if(savedGame){
     createPig(p.x,p.z);
     pigs[pigs.length-1].age=p.age;
   });
-
 }else{
   createPig(-2,7);
   createPig(2,8);
 }
-
-let coins=100,level=1;
   function saveGame(){
   localStorage.setItem('pigFarmSave',JSON.stringify({
     coins,
@@ -162,10 +161,6 @@ setInterval(()=>{
     p.age = Math.min(1,p.age+0.01);
   });
 },5000);
-function update(){
-document.querySelector('#coins').textContent=coins;
-document.querySelector('#count').textContent=pigs.length;
-}
   function update(){
   document.querySelector('#coins').textContent=coins;
   document.querySelector('#count').textContent=pigs.length;
