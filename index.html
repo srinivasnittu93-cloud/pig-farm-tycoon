@@ -142,7 +142,7 @@ for(let x of [-0.38,0.38]){
 tail.position.set(0,.8,.95);group.add(tail);
 group.position.set(x,0,z);
 scene.add(group);
-pigs.push({group,x,z,phase:Math.random()*6,age:0,legs});
+pigs.push({group,x,z,phase:Math.random()*6,age:0,legs,tail});
 }
 
 let coins=600,level=1;
@@ -395,6 +395,8 @@ p.group.scale.set(growth,growth,growth);
   p.group.position.x += (targetX-p.group.position.x)*0.01;
 p.group.position.z += (targetZ-p.group.position.z)*0.01;
   p.group.rotation.y=Math.sin(t*.7+p.phase)*.2;
+  // Tail wagging animation
+p.tail.rotation.y=Math.sin(t*10+p.phase)*0.6;
   // Walking leg animation
 p.legs.forEach((leg,i)=>{
   leg.rotation.x=Math.sin(t*8+p.phase+(i%2)*Math.PI)*0.5;
