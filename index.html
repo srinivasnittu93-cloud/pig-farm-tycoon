@@ -309,6 +309,45 @@ window.expandFarm=()=>{
   message('🌳 Farm Level '+farmLevel+' Unlocked!');
 };
 
+  // New Pig Barn
+const newBarn = new THREE.Group();
+
+const barnBody = new THREE.Mesh(
+  new THREE.BoxGeometry(6, 4, 5),
+  new THREE.MeshStandardMaterial({color: 0xb96b42})
+);
+barnBody.position.y = 2;
+newBarn.add(barnBody);
+
+// Red roof
+const roofMaterial = new THREE.MeshStandardMaterial({color: 0xb83e35});
+
+const roofLeft = new THREE.Mesh(
+  new THREE.BoxGeometry(3.6, 0.25, 5.5),
+  roofMaterial
+);
+roofLeft.position.set(-1.5, 4.2, 0);
+roofLeft.rotation.z = -0.55;
+newBarn.add(roofLeft);
+
+const roofRight = new THREE.Mesh(
+  new THREE.BoxGeometry(3.6, 0.25, 5.5),
+  roofMaterial
+);
+roofRight.position.set(1.5, 4.2, 0);
+roofRight.rotation.z = 0.55;
+newBarn.add(roofRight);
+
+// Barn door
+const barnDoor = new THREE.Mesh(
+  new THREE.BoxGeometry(1.5, 2.5, 0.15),
+  new THREE.MeshStandardMaterial({color: 0x49352b})
+);
+barnDoor.position.set(0, 1.25, 2.56);
+newBarn.add(barnDoor);
+
+newBarn.position.set(-12, 0, -10);
+scene.add(newBarn);
 // Camera drag
 let down=false,lastX=0;
 canvas.addEventListener('pointerdown',e=>{down=true;lastX=e.clientX});
