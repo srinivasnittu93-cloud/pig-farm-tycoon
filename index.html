@@ -369,12 +369,19 @@ function animate(){
 requestAnimationFrame(animate);
 let t=clock.getElapsedTime();
 pigs.forEach(p=>{
+    let targetX = p.x;
+  let targetZ = p.z;
+
+  if(Math.sin(t * 0.25 + p.phase) > 0.7){
+    targetX = -12;
+    targetZ = -10;
+  }
 
   let growth = 1 + Math.min(p.age,1)*0.3;
 p.group.scale.set(growth,growth,growth);
 
-  p.group.position.x=p.x+Math.sin(t*.8+p.phase)*.35;
-  p.group.position.z=p.z+Math.cos(t*.65+p.phase)*.25;
+  p.group.position.x += (targetX-p.group.position.x)*0.01;
+p.group.position.z += (targetZ-p.group.position.z)*0.01;
   p.group.rotation.y=Math.sin(t*.7+p.phase)*.2;
 });
 renderer.render(scene,camera);
