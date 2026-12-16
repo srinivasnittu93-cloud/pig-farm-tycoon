@@ -120,7 +120,7 @@ group.position.set(x,0,z);
 scene.add(group);pigs.push({group,x,z,phase:Math.random()*6,age:0});
 }
 
-let coins=100,level=1;
+let coins=600,level=1;
   const savedGame=JSON.parse(localStorage.getItem('pigFarmSave')||'null');
 
 if(savedGame && Array.isArray(savedGame.pigs)){
