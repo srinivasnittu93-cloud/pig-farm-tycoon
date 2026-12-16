@@ -134,8 +134,8 @@ if(savedGame && Array.isArray(savedGame.pigs)){
 }else{
   createPig(-2,7);
   createPig(2,8);
-  coins=600;
 }
+  coins=600;
   function saveGame(){
   localStorage.setItem('pigFarmSave',JSON.stringify({
     coins,
