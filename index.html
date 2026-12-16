@@ -399,11 +399,12 @@ p.group.position.z += (targetZ-p.group.position.z)*0.01;
   // Tail wagging animation
 p.tail.rotation.y=Math.sin(t*10+p.phase)*0.6;
   // Feeding animation
+// Feeding bounce animation
 if(p.feedAnim > 0){
-  p.group.position.y = Math.sin(t*18)*0.12;
-  p.feedAnim -= 0.025;
+  p.group.position.y = Math.abs(Math.sin(t*18+p.phase))*0.4;
+  p.feedAnim -= 0.015;
 }else{
-  p.group.position.y = 0;
+  p.group.position.y = 0.5;
 }
   // Walking leg animation
 p.legs.forEach((leg,i)=>{
