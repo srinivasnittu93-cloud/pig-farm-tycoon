@@ -219,6 +219,8 @@ setInterval(()=>{
   function update(){
   document.querySelector('#coins').textContent=coins;
   document.querySelector('#count').textContent=pigs.length;
+    document.querySelector('#hunger').textContent=Math.round(pigs.reduce((s,p)=>s+p.hunger,0)/pigs.length);
+document.querySelector('#happiness').textContent=Math.round(pigs.reduce((s,p)=>s+p.happiness,0)/pigs.length);
   saveGame();
   }
 function message(t){document.querySelector('#msg').textContent=t}
