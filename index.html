@@ -142,7 +142,7 @@ for(let x of [-0.38,0.38]){
 tail.position.set(0,.8,.95);group.add(tail);
 group.position.set(x,0,z);
 scene.add(group);
-pigs.push({group,x,z,phase:Math.random()*6,age:0,legs,tail});
+pigs.push({group,x,z,phase:Math.random()*6,age:0,legs,tail,sleeping:false});
 }
 
 let coins=600,level=1;
@@ -396,11 +396,12 @@ p.group.scale.set(growth,growth,growth);
   p.group.position.x += (targetX-p.group.position.x)*0.01;
 p.group.position.z += (targetZ-p.group.position.z)*0.01;
   p.group.rotation.y=Math.sin(t*.7+p.phase)*.2;
-  // Pig sleeping animation
+  // Sleeping animation
 p.sleeping = Math.sin(t*0.15+p.phase) > 0.8;
 
 if(p.sleeping && !p.feedAnim){
-  p.group.rotation.z = 0.15;
+  p.group.rotation.z = 1.2;
+  p.group.position.y = 0.25;
 }else{
   p.group.rotation.z = 0;
 }
@@ -412,7 +413,7 @@ if(p.feedAnim > 0){
   p.group.position.y = Math.abs(Math.sin(t*18+p.phase))*0.4;
   p.feedAnim -= 0.015;
 }else{
-  p.group.position.y = 0.5;
+  p.group.position.y = p.sleeping ? 0.25 : 0.5;
 }
   // Walking leg animation
 p.legs.forEach((leg,i)=>{
