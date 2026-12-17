@@ -21,6 +21,10 @@ button{border:0;border-radius:12px;background:#f2bc51;color:#38280f;font-weight:
 <header>
 <h3>🐷 7PIG FARM 3D</h3>
 <div id="stats"><span>🪙 <b id="coins">100</b></span><span>🐷 <b id="count">2</b></span></div>
+  <div id="pigStatus">
+  Hunger: <span id="hunger">100</span>%
+  Happiness: <span id="happiness">100</span>%
+  </div>
 </header>
 <div id="msg">Welcome to your 3D farm!</div>
 <canvas id="game"></canvas>
@@ -159,7 +163,7 @@ zzz.scale.set(1.2,1.2,1);
 zzz.position.set(0,1.8,0);
 zzz.visible = false;
 group.add(zzz);
-pigs.push({group,x,z,phase:Math.random()*6,age:0,legs,tail,sleeping:false,leftEye,rightEye,zzz});
+pigs.push({group,x,z,phase:Math.random()*6,age:0,legs,tail,sleeping:false,leftEye,rightEye,zzz,hunger:100,happiness:100});
 }
 
 let coins=600,level=1;
@@ -203,6 +207,13 @@ setInterval(()=>{
   setInterval(()=>{
   pigs.forEach(p=>{
     p.age = Math.min(1,p.age+0.01);
+    p.hunger = Math.max(0,p.hunger-2);
+
+    if(p.hunger < 30){
+      p.happiness = Math.max(0,p.happiness-2);
+    }else{
+      p.happiness = Math.min(100,p.happiness+1);
+    }
   });
 },5000);
   function update(){
@@ -217,9 +228,11 @@ window.feed=()=>{
   coins-=10;
 
   pigs.forEach(p=>{
-    p.age += 0.15;
-    p.feedAnim = 1;
-  });
+  p.age = Math.min(1,p.age+0.15);
+  p.hunger = Math.min(100,p.hunger+30);
+  p.happiness = Math.min(100,p.happiness+15);
+  p.feedAnim = 1;
+});
 
   update();
   message('🌽 Pigs ate food! Growth increased!');
