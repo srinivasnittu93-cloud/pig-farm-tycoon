@@ -143,7 +143,23 @@ for(let x of [-0.38,0.38]){
 tail.position.set(0,.8,.95);group.add(tail);
 group.position.set(x,0,z);
 scene.add(group);
-pigs.push({group,x,z,phase:Math.random()*6,age:0,legs,tail,sleeping:false,leftEye,rightEye});
+  const zzzCanvas = document.createElement('canvas');
+zzzCanvas.width = 128;
+zzzCanvas.height = 128;
+const ctx = zzzCanvas.getContext('2d');
+ctx.font = 'bold 65px Arial';
+ctx.fillStyle = 'white';
+ctx.fillText('Zzz', 10, 75);
+
+const zzzTexture = new THREE.CanvasTexture(zzzCanvas);
+const zzz = new THREE.Sprite(
+  new THREE.SpriteMaterial({map: zzzTexture, transparent:true})
+);
+zzz.scale.set(1.2,1.2,1);
+zzz.position.set(0,1.8,0);
+zzz.visible = false;
+group.add(zzz);
+pigs.push({group,x,z,phase:Math.random()*6,age:0,legs,tail,sleeping:false,leftEye,rightEye,zzz});
 }
 
 let coins=600,level=1;
@@ -402,6 +418,8 @@ p.group.position.z += (targetZ-p.group.position.z)*0.01;
   p.group.rotation.y=Math.sin(t*.7+p.phase)*.2;
   // Sleeping animation
   p.sleeping = Math.sin(t*0.15+p.phase) > 0.8;
+  p.zzz.visible = p.sleeping;
+p.zzz.position.y = 1.8 + Math.sin(t*2)*0.2;
 if(p.sleeping){
   p.leftEye.visible = false;
 p.rightEye.visible = false;
