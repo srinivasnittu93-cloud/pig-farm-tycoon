@@ -116,14 +116,15 @@ const dark=material(0x573c40);
 function sphere(w,h,d,x,y,z,mat){
 const m=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),mat);
 m.scale.set(w,h,d);m.position.set(x,y,z);m.castShadow=true;group.add(m);
+  return m;
 }
 sphere(.75,.48,1,0,.65,0,pink);
 sphere(.48,.42,.5,0,.85,-.7,pink);
 sphere(.25,.18,.2,0,.68,-1.12,material(0xef738a));
 sphere(.13,.17,.12,-.28,1.25,-.77,pink);
 sphere(.13,.17,.12,.28,1.25,-.77,pink);
-sphere(.06,.07,.05,-.18,.91,-1.28,dark);
-sphere(.06,.07,.05,.18,.91,-1.28,dark);
+  const leftEye = sphere(.06,.07,.05,-.18,.91,-1.28,dark);
+const rightEye = sphere(.06,.07,.05,.18,.91,-1.28,dark);
 const tail=new THREE.Mesh(new THREE.TorusGeometry(.13,.035,6,12),pink);
   // Pig walking legs
 const legs=[];
@@ -142,7 +143,7 @@ for(let x of [-0.38,0.38]){
 tail.position.set(0,.8,.95);group.add(tail);
 group.position.set(x,0,z);
 scene.add(group);
-pigs.push({group,x,z,phase:Math.random()*6,age:0,legs,tail,sleeping:false});
+pigs.push({group,x,z,phase:Math.random()*6,age:0,legs,tail,sleeping:false,leftEye,rightEye});
 }
 
 let coins=600,level=1;
@@ -397,7 +398,13 @@ p.group.scale.set(growth,growth,growth);
 p.group.position.z += (targetZ-p.group.position.z)*0.01;
   p.group.rotation.y=Math.sin(t*.7+p.phase)*.2;
   // Sleeping animation
-p.sleeping = Math.sin(t*0.15+p.phase) > 0.8;
+if(p.sleeping){
+  p.leftEye.scale.y = 0.05;
+  p.rightEye.scale.y = 0.05;
+}else{
+  p.leftEye.scale.y = 1;
+  p.rightEye.scale.y = 1;
+}
 
 if(p.sleeping && !p.feedAnim){
   p.group.rotation.z = 1.57;
