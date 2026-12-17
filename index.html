@@ -40,6 +40,9 @@ button{border:0;border-radius:12px;background:#f2bc51;color:#38280f;font-weight:
 }
 .hungerFill{background:#ffcc33;}
 .happyFill{background:#ff80b5;}
+  .healthFill{
+  background:#ef4444;
+  }
 </style>
 </head>
 <body>
@@ -52,6 +55,10 @@ button{border:0;border-radius:12px;background:#f2bc51;color:#38280f;font-weight:
 
   Happiness: <span id="happiness">100</span>%
   <div class="bar"><div id="happinessBar" class="fill happyFill"></div></div>
+  Health: <span id="health">100</span>%
+<div class="bar">
+  <div id="healthBar" class="fill healthFill"></div>
+</div>
   </div>
 </header>
 <div id="msg">Welcome to your 3D farm!</div>
@@ -191,7 +198,7 @@ zzz.scale.set(1.2,1.2,1);
 zzz.position.set(0,1.8,0);
 zzz.visible = false;
 group.add(zzz);
-pigs.push({group,x,z,phase:Math.random()*6,age:0,legs,tail,sleeping:false,leftEye,rightEye,zzz,hunger:100,happiness:100});
+pigs.push({group,x,z,phase:Math.random()*6,age:0,legs,tail,sleeping:false,leftEye,rightEye,zzz,hunger:100,happiness:100,health:100});
 }
 
 let coins=600,level=1;
@@ -236,6 +243,11 @@ setInterval(()=>{
   pigs.forEach(p=>{
     p.age = Math.min(1,p.age+0.01);
     p.hunger = Math.max(0,p.hunger-2);
+    if(p.hunger<=0){
+  p.health=Math.max(0,p.health-2);
+}else{
+  p.health=Math.min(100,p.health+1);
+    }
 
     if(p.hunger < 30){
       p.happiness = Math.max(0,p.happiness-2);
@@ -251,6 +263,8 @@ setInterval(()=>{
 document.querySelector('#happiness').textContent=Math.round(pigs.reduce((s,p)=>s+p.happiness,0)/pigs.length);
     document.querySelector('#hungerBar').style.width=Math.round(pigs.reduce((s,p)=>s+p.hunger,0)/pigs.length)+'%';
 document.querySelector('#happinessBar').style.width=Math.round(pigs.reduce((s,p)=>s+p.happiness,0)/pigs.length)+'%';
+    document.querySelector('#health').textContent=Math.round(pigs.reduce((s,p)=>s+p.health,0)/pigs.length);
+document.querySelector('#healthBar').style.width=Math.round(pigs.reduce((s,p)=>s+p.health,0)/pigs.length)+'%';
   saveGame();
   }
 function message(t){document.querySelector('#msg').textContent=t}
@@ -263,6 +277,7 @@ window.feed=()=>{
   p.age = Math.min(1,p.age+0.15);
   p.hunger = Math.min(100,p.hunger+30);
   p.happiness = Math.min(100,p.happiness+15);
+    p.health=Math.min(100,p.health+10);
   p.feedAnim = 1;
 });
 
