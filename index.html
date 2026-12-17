@@ -386,7 +386,7 @@ function animate(){
 requestAnimationFrame(animate);
 let t=clock.getElapsedTime();
 pigs.forEach(p=>{
-  let visitBarn = Math.sin(t * 0.25 + p.phase) > 0.7;
+  let visitBarn = !p.sleeping && Math.sin(t * 0.25 + p.phase) > 0.7;
 
 let targetX = visitBarn ? -12 : p.x;
 let targetZ = visitBarn ? -7.3 : p.z;
@@ -398,6 +398,7 @@ p.group.scale.set(growth,growth,growth);
 p.group.position.z += (targetZ-p.group.position.z)*0.01;
   p.group.rotation.y=Math.sin(t*.7+p.phase)*.2;
   // Sleeping animation
+  p.sleeping = Math.sin(t*0.15+p.phase) > 0.8;
 if(p.sleeping){
   p.leftEye.scale.y = 0.05;
   p.rightEye.scale.y = 0.05;
@@ -423,7 +424,7 @@ if(p.feedAnim > 0){
   p.group.position.y = p.sleeping ? 0.25 : 0.5;
 }
   // Walking leg animation
-p.legs.forEach((leg,i)=>{
+if(!p.sleeping) p.legs.forEach((leg,i)=>{
   leg.rotation.x=Math.sin(t*8+p.phase+(i%2)*Math.PI)*0.5;
 });
 });
