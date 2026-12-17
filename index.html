@@ -393,6 +393,9 @@ let targetZ = visitBarn ? -7.3 : p.z;
 
   let growth = 1 + Math.min(p.age,1)*0.3;
 p.group.scale.set(growth,growth,growth);
+  if(p.sleeping){
+  p.group.scale.y = growth + Math.sin(t*2)*0.025;
+  }
 
   p.group.position.x += (targetX-p.group.position.x)*0.01;
 p.group.position.z += (targetZ-p.group.position.z)*0.01;
