@@ -211,6 +211,9 @@ if(savedGame && Array.isArray(savedGame.pigs)){
   savedGame.pigs.forEach(p=>{
     createPig(p.x,p.z);
     pigs[pigs.length-1].age=p.age;
+    pigs[pigs.length-1].hunger=p.hunger ?? 100;
+pigs[pigs.length-1].happiness=p.happiness ?? 100;
+pigs[pigs.length-1].health=p.health ?? 100;
   });
 }else{
   createPig(-2,7);
@@ -224,7 +227,10 @@ if(savedGame && Array.isArray(savedGame.pigs)){
     pigs:pigs.map(p=>({
       x:p.x,
       z:p.z,
-      age:p.age
+      age:p.age,
+hunger:p.hunger,
+happiness:p.happiness,
+health:p.health
     }))
   }));
   }
