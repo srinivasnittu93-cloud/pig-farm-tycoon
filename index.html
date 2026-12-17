@@ -417,7 +417,7 @@ p.group.scale.set(growth,growth,growth);
 p.group.position.z += (targetZ-p.group.position.z)*0.01;
   p.group.rotation.y=Math.sin(t*.7+p.phase)*.2;
   // Sleeping animation
-  p.sleeping = Math.sin(t*0.15+p.phase) > 0.8;
+  p.sleeping = Math.sin(t*0.15+p.phase) > 0;
   p.zzz.visible = p.sleeping;
 p.zzz.position.y = 1.8 + Math.sin(t*2)*0.2;
 if(p.sleeping){
