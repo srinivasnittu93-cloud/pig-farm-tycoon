@@ -82,6 +82,7 @@ button{border:0;border-radius:12px;background:#f2bc51;color:#38280f;font-weight:
 <div id="msg">Welcome to your 3D farm!</div>
 <canvas id="game"></canvas>
 <div id="controls">
+  <button onclick="openMarket()">🏪 Pig Market</button>
 <button onclick="feed()">🌽 Feed</button>
 <button onclick="buy()">🐷 Buy Pig</button>
 <button onclick="upgrade()">⬆️ Upgrade</button>
@@ -90,6 +91,14 @@ button{border:0;border-radius:12px;background:#f2bc51;color:#38280f;font-weight:
   <button onclick="buyBaby()">🐣 Buy Baby Pig - 50 Coins</button>
 <button onclick="buyAdult()">🐖 Buy Adult Pig - 100 Coins</button>
   <button onclick="expandFarm()">🌳 Expand Farm - 500 Coins</button>
+  <div id="market" style="display:none;background:#203c2c;color:white;padding:15px;text-align:center;">
+  <h2>🏪 Pig Market</h2>
+  <p>🐣 Baby Pig - 50 Coins</p>
+  <p>🐖 Adult Pig - 100 Coins</p>
+  <button onclick="buyBaby()">Buy Baby</button>
+  <button onclick="buyAdult()">Buy Adult</button>
+  <button onclick="closeMarket()">Close Market</button>
+  </div>
 </div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
@@ -536,6 +545,13 @@ if(!p.sleeping) p.legs.forEach((leg,i)=>{
 });
 renderer.render(scene,camera);
 }
+  window.openMarket=()=>{
+  document.querySelector('#market').style.display='block';
+};
+
+window.closeMarket=()=>{
+  document.querySelector('#market').style.display='none';
+};
 animate();
 update();
 </script>
